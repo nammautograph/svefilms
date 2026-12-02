@@ -3,20 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SVE FILMS and Namm Autograph Productions - stories, films, and upcoming projects.">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="icon" type="image/x-icon" href="./favicon.ico?v=2">
+    <link rel="shortcut icon" type="image/x-icon" href="./favicon.ico?v=2">
+    <link rel="apple-touch-icon" href="logo.png">
     <title>SVE FILMS | Production House</title>
     <style>
         /* --- MAIN STYLES --- */
-        body { margin: 0; padding: 0; background-color: #0a0a0a; color: #f0f0f0; font-family: 'Helvetica Neue', sans-serif; text-align: center; }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; padding: 0; background-color: #0a0a0a; color: #f0f0f0; font-family: 'Helvetica Neue', Arial, sans-serif; text-align: center; }
+        :focus-visible { outline: 3px solid #ff9fa4; outline-offset: 4px; }
+        .skip-link { position: absolute; left: 16px; top: -60px; z-index: 2000; padding: 10px 14px; background: #fff; color: #111; font-weight: bold; }
+        .skip-link:focus { top: 16px; }
+        main { display: block; }
 
         /* Navigation */
         nav { padding: 20px; display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; }
         .nav-logo-text { font-size: 1.5rem; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; color: #e50914; text-decoration: none; cursor: pointer; }
-        .nav-links a { color: #fff; text-decoration: none; margin-left: 20px; font-size: 0.9rem; text-transform: uppercase; }
+        .nav-links { display: flex; gap: 20px; }
+        .nav-links a { color: #fff; text-decoration: none; font-size: 0.9rem; text-transform: uppercase; }
 
         /* Hero */
-        .hero { height: 85vh; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=2070&auto=format&fit=crop'); background-size: cover; background-position: center; }
+        .hero { min-height: 85vh; min-height: 85dvh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 50px 20px; background: radial-gradient(circle at center, #242424 0, #111 45%, #090909 100%); }
         .hero-logo { width: 280px; margin-bottom: 25px; display: block; filter: drop-shadow(0px 0px 10px rgba(0,0,0,0.8)); }
         .hero p { font-size: 1.3rem; color: #ddd; letter-spacing: 1px; }
+        .hero p { margin: 0; }
         .btn { padding: 12px 30px; background-color: #e50914; color: white; text-decoration: none; font-weight: bold; border-radius: 4px; transition: 0.3s; font-size: 1rem; text-transform: uppercase; display: inline-block; }
         .btn:hover { background-color: #b20710; }
         .hero .btn { margin-top: 35px; padding: 12px 35px; }
@@ -29,11 +42,11 @@
         /* Sections */
         .section { padding: 70px 20px; max-width: 1100px; margin: 0 auto; }
         h2 { border-bottom: 3px solid #e50914; display: inline-block; padding-bottom: 10px; margin-bottom: 50px; font-size: 2rem; text-transform: uppercase; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; justify-content: center; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 30px; justify-content: center; }
         
         /* Cards */
-        .movie-card { background: #1a1a1a; padding: 15px; border-radius: 8px; transition: transform 0.3s; text-align: left; position: relative; max-width: 350px; margin: 0 auto; width: 100%; }
-        .clickable-card { cursor: pointer; }
+        .movie-card { background: #1a1a1a; padding: 15px; border: 0; border-radius: 8px; transition: transform 0.3s; text-align: left; position: relative; max-width: 350px; margin: 0 auto; width: 100%; color: inherit; font: inherit; }
+        .clickable-card { cursor: pointer; appearance: none; }
         .clickable-card:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(229, 9, 20, 0.4); }
         .movie-poster, .upcoming-poster { width: 100%; height: auto; border-radius: 4px; margin-bottom: 15px; }
         .poster-placeholder { width: 100%; height: 400px; background-color: #333; display: flex; align-items: center; justify-content: center; color: #555; border-radius: 4px; margin-bottom: 15px; flex-direction: column; }
@@ -47,7 +60,7 @@
         .modal-image { flex: 1; min-width: 300px; }
         .modal-image img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 8px 0 0 8px; }
         .modal-details { flex: 1.5; padding: 40px; text-align: left; min-width: 300px; }
-        .modal-close { position: absolute; top: 15px; right: 25px; color: white; font-size: 40px; cursor: pointer; z-index: 10; }
+        .modal-close { position: absolute; top: 15px; right: 25px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(0,0,0,0.75); color: white; font-size: 34px; line-height: 44px; cursor: pointer; z-index: 10; }
         .modal-h1 { font-size: 2rem; margin-top: 0; color: #fff; margin-bottom: 5px; }
         .modal-meta { color: #e50914; font-weight: bold; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 1px; }
         .modal-desc { line-height: 1.6; color: #ccc; margin-bottom: 30px; }
@@ -59,13 +72,31 @@
         .footer { background-color: #000; padding: 50px 20px; margin-top: 80px; font-size: 0.9rem; color: #777; border-top: 1px solid #222; }
         .contact-link { color: white; font-weight: bold; font-size: 1rem; text-decoration: none; transition: color 0.3s; }
         .contact-link:hover { color: #e50914; }
-        @media (max-width: 700px) { .modal-content { flex-direction: column; } .modal-image img { border-radius: 8px 8px 0 0; max-height: 400px; } }
+        @media (max-width: 700px) {
+            nav { flex-direction: column; gap: 14px; padding: 16px; }
+            .nav-links { width: 100%; justify-content: center; flex-wrap: wrap; gap: 12px 16px; }
+            .hero-logo { width: min(280px, 70vw); }
+            .hero { min-height: 70vh; min-height: 70dvh; }
+            .section { padding: 50px 16px; }
+            h2 { font-size: 1.65rem; margin-bottom: 32px; }
+            .modal-content { flex-direction: column; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); overflow-y: auto; }
+            .modal-image { min-width: 0; }
+            .modal-image img { border-radius: 8px 8px 0 0; max-height: 320px; object-fit: cover; }
+            .modal-details { min-width: 0; padding: 24px 20px; }
+            .credits-grid { grid-template-columns: 1fr; }
+            .modal-close { position: fixed; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .clickable-card, .btn, .btn-secondary { transition: none; }
+        }
     </style>
 </head>
-<body>
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
 
     <nav>
-        <a href="https://www.youtube.com/channel/UC2QOBbQUtNZAzxbb3m71MlQ" target="_blank" class="nav-logo-text">SVE FILMS</a>
+        <a href="#top" class="nav-logo-text" aria-label="SVE FILMS home">SVE FILMS</a>
         <div class="nav-links">
             <a href="#work">Work Done</a>
             <a href="#upcoming">Upcoming</a>
@@ -76,105 +107,107 @@
     <div class="hero">
         <img src="logo.png" alt="Logo" class="hero-logo">
         <p>Stories with a Signature</p>
-        <a href="https://forms.gle/oxRSHJtJMYndHKP77" target="_blank" class="btn">Join Us</a>
+        <a href="https://forms.gle/oxRSHJtJMYndHKP77" target="_blank" rel="noopener noreferrer" class="btn">Join Us</a>
     </div>
 
+    <main id="main-content">
     <div id="work" class="section">
         <h2>Work Done</h2>
         <div class="grid">
-            <div class="movie-card clickable-card" onclick="openModal('badukina')">
-                <img src="badukina-poster.png" alt="Badukina Poster" class="movie-poster">
+            <button type="button" class="movie-card clickable-card" onclick="openModal('badukina')" aria-haspopup="dialog" aria-controls="movieModal">
+                <img src="badukina-poster.jpg" alt="Badukina Poster" class="movie-poster">
                 <div class="movie-title">ಬದುಕಿನ ಪ್ರಶ್ನೆಗೆ ಸಾವು ಉತ್ತರವೇ?</div>
                 <div class="movie-tag">Irony of Pain • 2025</div>
                 <div style="font-size: 0.8rem; color: #666; margin-top: 10px;">Click to view full Cast & Crew →</div>
-            </div>
+            </button>
 
-            <div class="movie-card clickable-card" onclick="openModal('sauharda')">
-                <img src="sauharda.png" alt="Sauharda Poster" class="movie-poster">
+            <button type="button" class="movie-card clickable-card" onclick="openModal('sauharda')" aria-haspopup="dialog" aria-controls="movieModal">
+                <img src="sauharda.jpg" alt="Sauharda Poster" class="movie-poster">
                 <div class="movie-title">Sauhārda</div>
                 <div class="movie-tag" style="color:#46d369; background: rgba(70, 211, 105, 0.12); display:inline-block; padding: 2px 8px; border-radius: 4px;">RELEASED</div>
                 <p class="upcoming-desc">Harmony in peace.</p>
                 <div style="font-size: 0.8rem; color: #666; margin-top: 10px;">Click to watch or view teaser →</div>
-            </div>
+            </button>
         </div>
     </div>
 
     <div id="upcoming" class="section">
         <h2>Upcoming Movies</h2>
         <div class="grid">
-            <div class="movie-card clickable-card" onclick="openModal('illada')">
+            <button type="button" class="movie-card clickable-card" onclick="openModal('illada')" aria-haspopup="dialog" aria-controls="movieModal">
                 <div class="poster-placeholder" style="background: linear-gradient(135deg, #0f0f0f, #222);">
                     <span style="color:#e50914; font-weight:bold;">IN PRODUCTION</span>
                 </div>
                 <div class="movie-title">ಇಲ್ಲದೆ ಇದ್ದಂತೆ, ಇದ್ದರೂ ಇಲ್ಲದ್ದಂತೆ</div>
                 <p class="upcoming-desc">Shooting in progress.</p>
-            </div>
+            </button>
 
-            <div class="movie-card clickable-card" onclick="openModal('matam')">
+            <button type="button" class="movie-card clickable-card" onclick="openModal('matam')" aria-haspopup="dialog" aria-controls="movieModal">
                 <div class="poster-placeholder" style="background: linear-gradient(135deg, #0f0f0f, #222);">
                     <span style="color:#e50914; font-weight:bold;">IN PROGRESS</span>
                 </div>
                 <div class="movie-title">MaTaM</div>
                 <p class="upcoming-desc">A unique concept you have never seen before.</p>
-            </div>
+            </button>
 
-            <div class="movie-card clickable-card" onclick="openModal('nannottigu')">
+            <button type="button" class="movie-card clickable-card" onclick="openModal('nannottigu')" aria-haspopup="dialog" aria-controls="movieModal">
                 <div class="poster-placeholder" style="background: linear-gradient(135deg, #0f0f0f, #222);">
                     <span style="color:#e50914; font-weight:bold;">IN PROGRESS</span>
                 </div>
-                <div class="movie-title">ನನ್ನುೊಟ್ಟಿಗೂ ಇತ್ತು ಈ ಕನಸು</div>
-                <p class="upcoming-desc">story of separated soul</p>
-            </div>
+                <div class="movie-title">ನನ್ನೊಟ್ಟಿಗೂ ಇತ್ತು ಈ ಕನಸು</div>
+                <p class="upcoming-desc">Story of a separated soul.</p>
+            </button>
 
-            <div class="movie-card clickable-card" onclick="openModal('neralu')">
+            <button type="button" class="movie-card clickable-card" onclick="openModal('neralu')" aria-haspopup="dialog" aria-controls="movieModal">
                 <div class="poster-placeholder" style="background: linear-gradient(135deg, #0f0f0f, #222);">
                     <span style="color:#e50914; font-weight:bold;">IN PROGRESS</span>
                 </div>
                 <div class="movie-title">Neralu</div>
                 <p class="upcoming-desc">Upcoming project in development.</p>
-            </div>
+            </button>
 
-            <div class="movie-card clickable-card" onclick="openModal('nannaya')">
+            <button type="button" class="movie-card clickable-card" onclick="openModal('nannaya')" aria-haspopup="dialog" aria-controls="movieModal">
                 <div class="poster-placeholder" style="background: linear-gradient(135deg, #0f0f0f, #222);">
-                    <span style="color:#696969; font-weight:900; text-transform:uppercase; letter-spacing:1px;">story under Construction</span>
+                    <span style="color:#aaa; font-weight:900; text-transform:uppercase; letter-spacing:1px;">Story under construction</span>
                 </div>
                 <div class="movie-title">ನನ್ನಯ ಪ್ರೀತಿ</div>
-                <p class="upcoming-desc">Love that doesn't end</p>
-            </div>
+                <p class="upcoming-desc">Love that doesn't end.</p>
+            </button>
 
-            <div class="movie-card clickable-card" onclick="openModal('asthira')">
+            <button type="button" class="movie-card clickable-card" onclick="openModal('asthira')" aria-haspopup="dialog" aria-controls="movieModal">
                 <div class="poster-placeholder" style="background: linear-gradient(135deg, #0f0f0f, #222);">
-                    <span style="color:#696969; font-weight:900; text-transform:uppercase; letter-spacing:1px;">story under Construction</span>
+                    <span style="color:#aaa; font-weight:900; text-transform:uppercase; letter-spacing:1px;">Story under construction</span>
                 </div>
                 <div class="movie-title">Asthira</div>
-                <p class="upcoming-desc">film that busts your imagination</p>
-            </div>
+                <p class="upcoming-desc">A film that pushes your imagination.</p>
+            </button>
 
-            <div class="movie-card clickable-card" onclick="openModal('projectd')">
+            <button type="button" class="movie-card clickable-card" onclick="openModal('projectd')" aria-haspopup="dialog" aria-controls="movieModal">
                 <div class="poster-placeholder" style="background: linear-gradient(135deg, #0f0f0f, #222);">
                     <span style="color:#e50914; font-weight:900; text-transform:uppercase; letter-spacing:1px;">BIG WAIT HAS BIG DREAM</span>
                 </div>
-                <div class="movie-title">ಯಂಗ್Life</div>
+                <div class="movie-title">Young Life</div>
                 <p class="upcoming-desc">Absolute cinema</p>
-            </div>
+            </button>
 
         </div>
     </div>
+    </main>
 
     <div id="contact" class="footer">
         <h3>Contact Us</h3>
-        <p>For inquiries and narrator submissions:</p>
+        <p>For inquiries and story submissions:</p>
         <p><a href="mailto:dhanvithkantharaju@hotmail.com" class="contact-link">dhanvithkantharaju@hotmail.com</a></p>
         <p><a href="tel:+917975955869" class="contact-link">+91 7975955869</a></p>
         <br>
         <p>Bengaluru, Karnataka, India</p>
         <br>
-        <p>&copy; 2025 SVE FILMS / Namm Autograph Productions.</p>
+        <p>&copy; <span id="copyright-year">2026</span> SVE FILMS / Namm Autograph Productions.</p>
     </div>
 
-    <div id="movieModal" class="modal-overlay" onclick="closeModal(event)">
-        <div class="modal-content">
-            <span class="modal-close" onclick="forceClose()">×</span>
+    <div id="movieModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc" onclick="closeModal(event)">
+        <div class="modal-content" role="document">
+            <button type="button" class="modal-close" aria-label="Close details" onclick="forceClose()">×</button>
             <div class="modal-image"><img id="modal-img" src="" alt="Movie Poster"></div>
             <div class="modal-details">
                 <h1 id="modal-title" class="modal-h1"></h1>
@@ -184,15 +217,18 @@
                 <div id="modal-credits" class="credits-grid"></div>
 
                 <div class="modal-actions">
-                    <a id="modal-btn" href="#" target="_blank" class="btn">Watch Movie</a>
-                    <a id="modal-teaser-btn" href="#" target="_blank" class="btn-secondary" style="display: none;">Teaser</a>
+                    <a id="modal-btn" href="#" class="btn" rel="noopener noreferrer">Watch Movie</a>
+                    <a id="modal-teaser-btn" href="#" class="btn-secondary" rel="noopener noreferrer" style="display: none;">Teaser</a>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
+        let lastModalTrigger = null;
+
         function openModal(movie) {
+            lastModalTrigger = document.activeElement;
             const modal = document.getElementById('movieModal');
             const modalImg = document.getElementById('modal-img');
             const modalTitle = document.getElementById('modal-title');
@@ -205,9 +241,13 @@
             // Reset secondary button by default
             modalTeaserBtn.style.display = 'none';
             modalTeaserBtn.href = '#';
+            modalBtn.removeAttribute('href');
+            modalBtn.removeAttribute('target');
+            modalBtn.style.pointerEvents = 'none';
+            modalBtn.style.display = 'none';
 
             if (movie === 'badukina') {
-                modalImg.src = 'badukina-poster.png'; 
+                modalImg.src = 'badukina-poster.jpg'; 
                 modalTitle.textContent = 'ಬದುಕಿನ ಪ್ರಶ್ನೆಗೆ ಸಾವು ಉತ್ತರವೇ?';
                 modalMeta.textContent = 'Irony of Pain • 2025';
                 modalDesc.textContent = "A powerful exploration of life's hardest questions. This story delves into the irony of pain and the human spirit's resilience.";
@@ -225,9 +265,10 @@
                 modalBtn.style.display = 'inline-block';
                 modalBtn.style.backgroundColor = '#e50914';
                 modalBtn.style.pointerEvents = 'auto';
+                modalBtn.target = '_blank';
             } 
             else if (movie === 'sauharda') {
-                modalImg.src = 'sauharda.png';
+                modalImg.src = 'sauharda.jpg';
                 modalTitle.textContent = 'Sauhārda';
                 modalMeta.textContent = 'Abhivyakthi • Released';
                 modalDesc.textContent = 'A film made in MCE by Abhivyakthi and team.'; 
@@ -245,6 +286,7 @@
                 modalBtn.style.display = 'inline-block';
                 modalBtn.style.backgroundColor = '#e50914'; 
                 modalBtn.style.pointerEvents = 'auto';
+                modalBtn.target = '_blank';
 
                 modalTeaserBtn.href = 'https://www.instagram.com/reel/DYEmFS_A4wa/';
                 modalTeaserBtn.textContent = 'Teaser';
@@ -273,7 +315,7 @@
                 modalImg.src = 'logo.png'; 
                 modalTitle.textContent = 'MaTaM';
                 modalMeta.textContent = 'SVE FILMS • 2026';
-                modalDesc.innerHTML = 'A unique concept you have never seen before.<br><br>Experiencing different pov in same story of two different film Roll';
+                modalDesc.textContent = 'A unique concept you have never seen before. The story explores different perspectives through two contrasting film roles.';
                 
                 modalCredits.innerHTML = `
                     <div class="credit-item"><strong>Project By</strong><span>Namm Autograph</span></div>
@@ -291,7 +333,7 @@
             }
             else if (movie === 'nannottigu') {
                 modalImg.src = 'logo.png'; 
-                modalTitle.textContent = 'ನನ್ನುೊಟ್ಟಿಗೂ ಇತ್ತು ಈ ಕನಸು';
+                modalTitle.textContent = 'ನನ್ನೊಟ್ಟಿಗೂ ಇತ್ತು ಈ ಕನಸು';
                 modalMeta.textContent = 'SVE FILMS • 2026';
                 modalDesc.textContent = 'Story of separated soul.';
                 
@@ -332,8 +374,8 @@
             else if (movie === 'nannaya') {
                 modalImg.src = 'logo.png'; 
                 modalTitle.textContent = 'ನನ್ನಯ ಪ್ರೀತಿ';
-                modalMeta.textContent = 'SVE FILMS • 202X';
-                modalDesc.textContent = "Love that doesn't end";
+                modalMeta.textContent = 'SVE FILMS • In development';
+                modalDesc.textContent = "Love that doesn't end.";
                 
                 modalCredits.innerHTML = `
                     <div class="credit-item"><strong>Project By</strong><span>Namm Autograph</span></div>
@@ -353,8 +395,8 @@
             else if (movie === 'asthira') {
                 modalImg.src = 'logo.png'; 
                 modalTitle.textContent = 'Asthira';
-                modalMeta.textContent = 'SVE FILMS • 202X';
-                modalDesc.textContent = "film that busts your imagination";
+                modalMeta.textContent = 'SVE FILMS • In development';
+                modalDesc.textContent = "A film that pushes your imagination.";
                 
                 modalCredits.innerHTML = `
                     <div class="credit-item"><strong>Project By</strong><span>Namm Autograph</span></div>
@@ -374,8 +416,8 @@
             else if (movie === 'projectd') {
                 modalImg.src = 'logo.png'; 
                 modalTitle.textContent = 'Project D';
-                modalMeta.textContent = 'SVE FILMS • 20XX';
-                modalDesc.innerHTML = 'Under process since 2023.<br><br>Absolute cinema';
+                modalMeta.textContent = 'SVE FILMS • In development';
+                modalDesc.textContent = 'In process since 2023. Absolute cinema.';
                 
                 modalCredits.innerHTML = `
                     <div class="credit-item"><strong>Project By</strong><span>Namm Autograph</span></div>
@@ -392,12 +434,39 @@
                 modalBtn.style.pointerEvents = 'none';
             }
 
+            if (modalBtn.textContent === 'Coming Soon') {
+                modalBtn.style.display = 'none';
+                modalBtn.removeAttribute('href');
+                modalBtn.removeAttribute('target');
+            } else {
+                modalBtn.target = '_blank';
+            }
+            if (modalTeaserBtn.style.display !== 'none') {
+                modalTeaserBtn.target = '_blank';
+            }
+
             modal.style.display = 'flex';
             document.body.style.overflow = 'hidden';
+            modalImg.alt = modalTitle.textContent + ' poster';
+            modalBtn.rel = 'noopener noreferrer';
+            modalTeaserBtn.rel = 'noopener noreferrer';
+            document.querySelector('.modal-close').focus();
         }
 
-        function closeModal(event) { if (event.target.id === 'movieModal') { document.getElementById('movieModal').style.display = 'none'; document.body.style.overflow = 'auto'; } }
-        function forceClose() { document.getElementById('movieModal').style.display = 'none'; document.body.style.overflow = 'auto'; }
+        function closeModal(event) { if (event.target.id === 'movieModal') forceClose(); }
+        function forceClose() {
+            document.getElementById('movieModal').style.display = 'none';
+            document.body.style.overflow = '';
+            if (lastModalTrigger) lastModalTrigger.focus();
+        }
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && document.getElementById('movieModal').style.display === 'flex') {
+                forceClose();
+            }
+        });
+
+        document.getElementById('copyright-year').textContent = new Date().getFullYear();
     </script>
 </body>
 </html>
